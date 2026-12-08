@@ -1,10 +1,11 @@
-# Portfolio - Steven Kemendics
+# Legacy Portfolio - Steven Kemendics
 
-Personal developer portfolio built with Node.js, Express and EJS.
+This repository contains the original developer portfolio built with Node.js, Express and EJS. The source is kept for historical reference.
 
-The site presents my resume, technical skills and selected software projects in one recruiter-facing platform. The current positioning is junior developer work focused on backend APIs, practical web tools, data-driven applications, React/TypeScript projects, deployment and testing.
+- [Current portfolio website](https://portfolio-2a6d.onrender.com/)
+- [Current portfolio source code](https://github.com/STU6266/portfolio)
 
-## Highlights
+## Original Portfolio Highlights
 
 - Resume/profile page with recruiter-facing summary and featured projects
 - Projects overview with stable desktop overlays and mobile-safe direct actions
@@ -44,23 +45,25 @@ Static browser dungeon game with age-based content, room logic, timers, mobile c
 - Live demo: https://speed-dungeon.onrender.com
 - Repo: https://github.com/STU6266/speed-dungeon
 
-## Routes
+## Legacy Routes
 
-```text
-/resume
-/projects
-/projects/printtune
-/projects/ffki-alpha
-/projects/board-game-intelligence-api
-/projects/unrealdice
-/projects/speed-dungeon
-/about
-/filament
-/filament/add
-/hangman
-/impressum
-/health
-```
+The [legacy host](https://steven-portfolio-fuw2.onrender.com/) returns permanent HTTP 301 redirects for the original portfolio pages. The destinations below are paths on the current portfolio website.
+
+| Legacy path | Current path |
+| --- | --- |
+| `/` | `/` |
+| `/resume` | `/resume` |
+| `/projects` | `/work` |
+| `/about` | `/about` |
+| `/reiter`, `/interspar`, `/mcdonalds` | `/experience` |
+| `/projects/printtune` | `/work/printtune` |
+| `/projects/unrealdice` | `/work/unrealdice` |
+| `/projects/speed-dungeon` | `/work/speed-dungeon` |
+| `/projects/handcrafted-haven` | `/work/handcrafted-haven` |
+| `/filament` | `/work/filament-finder` |
+| `/projects/ffki-alpha`, `/projects/board-game-intelligence-api`, `/filament/add`, `/hangman` | `/` |
+
+The legacy host still serves the legal disclosure at `/impressum`, the uptime check at `/health` and static files such as `/data/filaments.json`. The `POST /api/filaments` endpoint still uses its existing write configuration, with writes disabled by default on public hosting. Unknown URLs return HTTP 404.
 
 ## Run Locally
 
@@ -83,7 +86,7 @@ http://localhost:3000
 npm test
 ```
 
-The smoke test starts the Express server, checks the important pages and verifies the 404 handler.
+The smoke test starts the Express server and checks every redirect, its destination and the behavior of the retained routes.
 
 ## Tech Stack
 
@@ -103,6 +106,7 @@ portfolio-pro/
 |-- controllers/
 |   `-- siteController.js
 |-- routes/
+|   |-- legacyRedirects.js
 |   `-- siteRoute.js
 |-- public/
 |   |-- css/

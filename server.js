@@ -5,7 +5,7 @@
  *
  * Responsibilities:
  * - Configure Express (view engine, body parsing, static assets).
- * - Mount the main site routes (resume, projects, demos).
+ * - Redirect legacy portfolio pages and serve the remaining site routes.
  * - Expose a small JSON API for adding filaments (demo data writing).
  * - Register 404 and generic error handlers.
  *
@@ -62,10 +62,12 @@ app.use(express.static(path.join(__dirname, "public")));
 // Routes
 // ---------------------------------------------------------------------------
 
+const legacyRedirects = require("./routes/legacyRedirects");
 const siteRoute = require("./routes/siteRoute");
 const { notFoundHandler, errorHandler } = require("./utilities/handleErrors");
 
-// Main pages and demos (resume, projects, filament, hangman, about, ...).
+// Apply migration redirects before reaching the archived page handlers.
+app.use("/", legacyRedirects);
 app.use("/", siteRoute);
 
 // Health check endpoint for UptimeRobot (keeps Render from sleeping)
